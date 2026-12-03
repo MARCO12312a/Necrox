@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c4bnk6le467mc"
+path="res://.godot/imported/Birthday Party Horn Sound Effect - SoundEffectsFactory (128k).mp3-1bdb0876fd4945c0148b5c5b82bfffd1.mp3str"
+
+[deps]
+
+source_file="res://assets/MP3/Birthday Party Horn Sound Effect - SoundEffectsFactory (128k).mp3"
+dest_files=["res://.godot/imported/Birthday Party Horn Sound Effect - SoundEffectsFactory (128k).mp3-1bdb0876fd4945c0148b5c5b82bfffd1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

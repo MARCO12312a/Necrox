@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+Versions/
+assets/enter the gungeon/
+zz_*
+*.tmp
+.vscode/
+desktop.ini

@@ -1,0 +1,198 @@
+[gd_scene format=3 uid="uid://dxyne6yf2l1fa"]
+
+[ext_resource type="Script" uid="uid://7v33f6ohhijy" path="res://scripts/hud.gd" id="1_qpvh6"]
+[ext_resource type="Script" path="res://scripts/AmmoHUD.gd" id="2_ammo"]
+[ext_resource type="Script" path="res://scripts/AmmoWarning.gd" id="3_warn"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/bala_hud.png" id="4_bala"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/infinito.png" id="5_inf"]
+[ext_resource type="Script" path="res://scripts/GameHUD.gd" id="6_game"]
+[ext_resource type="AudioStream" uid="uid://bagjsibs50663" path="res://assets/MP3/terraria/Research_0.wav" id="7_racha"]
+[ext_resource type="AudioStream" uid="uid://bpjgec72bq61f" path="res://assets/MP3/terraria/Menu_Close.wav" id="8_perdida"]
+
+[node name="HUD" type="CanvasLayer" unique_id=622045386]
+script = ExtResource("1_qpvh6")
+
+[node name="HealthLabel" type="Label" parent="." unique_id=1488713311]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="AvisoMunicion" type="Control" parent="." node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_warn")
+label = NodePath("Texto")
+
+[node name="Texto" type="Label" parent="AvisoMunicion"]
+layout_mode = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 30
+text = "RECARGA"
+horizontal_alignment = 1
+
+[node name="Municion" type="Control" parent="." node_paths=PackedStringArray("reserve_label", "name_label")]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -460.0
+offset_right = -48.0
+offset_bottom = -48.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("2_ammo")
+bullet_texture = ExtResource("4_bala")
+infinity_texture = ExtResource("5_inf")
+reserve_label = NodePath("Reserva")
+name_label = NodePath("NombreArma")
+
+[node name="Reserva" type="Label" parent="Municion"]
+layout_mode = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 2
+
+[node name="NombreArma" type="Label" parent="Municion"]
+layout_mode = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 2
+
+[node name="Partida" type="Control" parent="." node_paths=PackedStringArray("credits_label", "wave_label", "banner_label", "sub_label", "countdown_label", "streak_label", "streak_title_label", "streak_sound", "streak_lost_sound")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_game")
+credits_label = NodePath("Creditos")
+wave_label = NodePath("Oleada")
+banner_label = NodePath("Anuncio")
+sub_label = NodePath("Subtitulo")
+countdown_label = NodePath("Cuenta")
+streak_label = NodePath("Racha")
+streak_title_label = NodePath("RachaTitulo")
+streak_sound = NodePath("SonidoRacha")
+streak_lost_sound = NodePath("SonidoRachaPerdida")
+
+[node name="Creditos" type="Label" parent="Partida"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 60.0
+offset_right = 448.0
+offset_bottom = 130.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 56
+text = "0"
+
+[node name="Oleada" type="Label" parent="Partida"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -448.0
+offset_top = 48.0
+offset_right = -48.0
+offset_bottom = 110.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.9, 0.2, 0.18, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 44
+text = "OLEADA 1"
+horizontal_alignment = 2
+
+[node name="Anuncio" type="Label" parent="Partida"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -260.0
+offset_bottom = -150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 96
+text = "OLEADA 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Partida"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -150.0
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.55, 1, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cuenta" type="Label" parent="Partida"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 120.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.92, 0.88, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="Racha" type="Label" parent="Partida"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 132.0
+offset_right = 448.0
+offset_bottom = 180.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 40
+text = "x2"
+
+[node name="RachaTitulo" type="Label" parent="Partida"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 120.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 110
+text = "MASACRE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SonidoRacha" type="AudioStreamPlayer" parent="Partida"]
+stream = ExtResource("7_racha")
+
+[node name="SonidoRachaPerdida" type="AudioStreamPlayer" parent="Partida"]
+stream = ExtResource("8_perdida")

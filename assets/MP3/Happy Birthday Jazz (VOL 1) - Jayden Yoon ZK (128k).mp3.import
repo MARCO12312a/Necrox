@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bu05hoxq45884"
+path="res://.godot/imported/Happy Birthday Jazz (VOL 1) - Jayden Yoon ZK (128k).mp3-4fd5af08f6991bf6ff5adcb0bb2ed754.mp3str"
+
+[deps]
+
+source_file="res://assets/MP3/Happy Birthday Jazz (VOL 1) - Jayden Yoon ZK (128k).mp3"
+dest_files=["res://.godot/imported/Happy Birthday Jazz (VOL 1) - Jayden Yoon ZK (128k).mp3-4fd5af08f6991bf6ff5adcb0bb2ed754.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

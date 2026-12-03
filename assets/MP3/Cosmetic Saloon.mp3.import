@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://hxfamenbvqt8"
+path="res://.godot/imported/Cosmetic Saloon.mp3-d6f02a5fcda02f24338ca66ba6d29b50.mp3str"
+
+[deps]
+
+source_file="res://assets/MP3/Cosmetic Saloon.mp3"
+dest_files=["res://.godot/imported/Cosmetic Saloon.mp3-d6f02a5fcda02f24338ca66ba6d29b50.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

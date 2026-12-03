@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" uid="uid://cpcfjvq7x5d8k" path="res://scripts/bullet.gd" id="1_s"]
+[ext_resource type="Script" path="res://scripts/PixelTrail.gd" id="2_t"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/luz_suave.tres" id="3_l"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/cohete.png" id="4_x"]
+
+[sub_resource type="CanvasItemMaterial" id="M_glow"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="M_trail"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="R_s"]
+size = Vector2(20, 8)
+
+[node name="Bala" type="Area2D" groups=["hitbox"]]
+z_index = 6
+collision_layer = 0
+collision_mask = 17
+script = ExtResource("1_s")
+lifetime = 2.5
+smoke_interval = 0.025
+explode_radius = 320.0
+explode_damage = 8
+explode_knockback = 900.0
+wall_fx = false
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(10, 10)
+texture = ExtResource("4_x")
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(1, 0.55, 0.2, 1)
+energy = 1.2
+texture = ExtResource("3_l")
+texture_scale = 2.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("R_s")

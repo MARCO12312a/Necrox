@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://nx6i16wwmo2n"
+path="res://.godot/imported/Sonido de Impacto de Bala 1 - Efecto de Sonido.mp3-f1da729b44ec4feb8f027f930eda91eb.mp3str"
+
+[deps]
+
+source_file="res://assets/MP3/Sonido de Impacto de Bala 1 - Efecto de Sonido.mp3"
+dest_files=["res://.godot/imported/Sonido de Impacto de Bala 1 - Efecto de Sonido.mp3-f1da729b44ec4feb8f027f930eda91eb.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=120.0
+beat_count=0
+bar_beats=4

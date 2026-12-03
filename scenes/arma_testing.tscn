@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://cqcjauik8qogj"]
+
+[ext_resource type="Script" uid="uid://cq87kjdcsw81j" path="res://scripts/weapon_pivot.gd" id="1_g5xc1"]
+[ext_resource type="Script" uid="uid://i5pqfg1wus5w" path="res://scripts/melee_weapon_data.gd" id="2_esom2"]
+[ext_resource type="Texture2D" uid="uid://dyuqffi10b7w6" path="res://assets/png/tridente_1.png" id="2_umg6o"]
+[ext_resource type="Texture2D" uid="uid://dm8oklmce2mmu" path="res://assets/png/TRAILNORMAL-Sheet.png" id="4_uy4u1"]
+[ext_resource type="Texture2D" uid="uid://b81y51guwpxt1" path="res://assets/png/arm.png" id="5_uy4u1"]
+
+[sub_resource type="Resource" id="Resource_2cgup"]
+script = ExtResource("2_esom2")
+swing_arc_degrees = 120.0
+swing_duration = 0.5
+windup_degrees = 40.0
+windup_duration = 0.1
+base_scale = Vector2(3, 3)
+combo_reset_time = 2.0
+thrust_distance = 100.0
+thrust_duration = 0.4
+self_knockback_force = 100.0
+hitstop_duration = 0.1
+still_duration = 0.05
+lunge_force = 1300.0
+attack_range = 285.0
+thrust_hit_interval = 0.12
+thrust_length = 300.0
+thrust_width = 80.0
+thrust_knockback_force = 600.0
+knockback_force = 800.0
+metadata/_custom_type_script = "uid://i5pqfg1wus5w"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdopt"]
+atlas = ExtResource("2_umg6o")
+region = Rect2(0, 0, 50, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a1soa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rdopt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkb40"]
+atlas = ExtResource("4_uy4u1")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kq47q"]
+atlas = ExtResource("4_uy4u1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ntcw"]
+atlas = ExtResource("4_uy4u1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0he80"]
+atlas = ExtResource("4_uy4u1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n3ise"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkb40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kq47q")
+}],
+"loop": 0,
+"name": &"swing",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ntcw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0he80")
+}],
+"loop": 0,
+"name": &"thrust",
+"speed": 12.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdsmd"]
+atlas = ExtResource("5_uy4u1")
+region = Rect2(0, 0, 4, 4)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uqt0x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rdsmd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=563782064]
+position = Vector2(0, 83)
+script = ExtResource("1_g5xc1")
+current_weapon = SubResource("Resource_2cgup")
+hit_mask = 16
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1811382219]
+position = Vector2(-22, 0)
+rotation = 1.5707964
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_a1soa")
+offset = Vector2(0, -50)
+
+[node name="TrailSprite" type="AnimatedSprite2D" parent="." unique_id=968194351]
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_n3ise")
+animation = &"thrust"
+centered = false
+offset = Vector2(0, -8)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=319217456]
+position = Vector2(50, -11)
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_uqt0x")

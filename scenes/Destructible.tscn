@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Destructible.gd" id="1_des"]
+[ext_resource type="Texture2D" path="res://assets/png/decor/barril.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/Hurtbox.gd" id="3_hurt"]
+[ext_resource type="Script" path="res://scripts/health.gd" id="4_health"]
+
+[sub_resource type="RectangleShape2D" id="Rect_body"]
+size = Vector2(90, 60)
+
+[sub_resource type="RectangleShape2D" id="Rect_hurt"]
+size = Vector2(110, 140)
+
+[node name="Destructible" type="StaticBody2D"]
+script = ExtResource("1_des")
+texture = ExtResource("2_tex")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Rect_body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+
+[node name="HurtBox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("3_hurt")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("Rect_hurt")

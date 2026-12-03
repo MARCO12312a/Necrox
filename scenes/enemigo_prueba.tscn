@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://cm530e4kga1wg"]
+
+[ext_resource type="Script" uid="uid://dxvof70bbr6mb" path="res://scenes/MeleeEnemy.gd" id="1_47uun"]
+[ext_resource type="PackedScene" uid="uid://nm8j0uafr7um" path="res://scenes/HitParticles.tscn" id="2_278at"]
+[ext_resource type="PackedScene" uid="uid://c8xjh7po3uvil" path="res://scenes/Health.tscn" id="2_bb0je"]
+[ext_resource type="Script" uid="uid://wpo1qkcg1w0m" path="res://scripts/Hurtbox.gd" id="4_7myjq"]
+[ext_resource type="Texture2D" uid="uid://bs7pd6qjgi1ba" path="res://assets/png/shadows.png" id="4_qhiqy"]
+[ext_resource type="Script" uid="uid://ohg62f3ixdlt" path="res://scripts/hitbox.gd" id="5_ge4sl"]
+[ext_resource type="Script" uid="uid://bsdhtcsamwup3" path="res://scripts/height_controller.gd" id="6_xctx3"]
+[ext_resource type="Script" uid="uid://damd58wwc4xxd" path="res://scripts/hit_particles.gd" id="7_7fwy5"]
+[ext_resource type="Texture2D" uid="uid://dsoxsrj07paop" path="res://assets/png/Sprite-0004.png" id="7_vgu54"]
+[ext_resource type="Script" uid="uid://7mxvkglhhx1j" path="res://scripts/personal_space.gd" id="10_47uun"]
+[ext_resource type="SpriteFrames" uid="uid://jeodlnu2lbp8" path="res://assets/png/enemies/directo/directo_frames.tres" id="20_frames"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47uun"]
+atlas = ExtResource("4_qhiqy")
+region = Rect2(0, 0, 16, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vgu54"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47uun")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1soa"]
+size = Vector2(80, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7sqvy"]
+size = Vector2(170, 135)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3p7t5"]
+size = Vector2(127, 127)
+
+[sub_resource type="Theme" id="Theme_a1soa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7sqvy"]
+radius = 53.009434
+
+[node name="Direct" type="CharacterBody2D" unique_id=704855702 groups=["enemies"]]
+collision_layer = 4
+script = ExtResource("1_47uun")
+attack_mask = 8
+can_revive = true
+hit_particles_scene = ExtResource("2_278at")
+
+[node name="HitParticles" type="CPUParticles2D" parent="." unique_id=879467074]
+emitting = false
+texture = ExtResource("7_vgu54")
+script = ExtResource("7_7fwy5")
+
+[node name="Shadow" type="AnimatedSprite2D" parent="." unique_id=1545393608]
+position = Vector2(-5, 74)
+scale = Vector2(8.5, 8)
+sprite_frames = SubResource("SpriteFrames_vgu54")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1665024521]
+scale = Vector2(10, 10)
+sprite_frames = ExtResource("20_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=734493253]
+position = Vector2(-5, 60)
+shape = SubResource("RectangleShape2D_a1soa")
+
+[node name="Health" parent="." unique_id=1121939716 instance=ExtResource("2_bb0je")]
+max_health = 4
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=296676495 node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("4_7myjq")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=626765535]
+position = Vector2(5, -25)
+shape = SubResource("RectangleShape2D_7sqvy")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=203682675 groups=["hitbox"]]
+collision_layer = 32
+script = ExtResource("5_ge4sl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1883423321]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_3p7t5")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=917561007]
+offset_left = -65.0
+offset_top = 95.0
+offset_right = 55.0
+offset_bottom = 101.0
+theme = SubResource("Theme_a1soa")
+show_percentage = false
+
+[node name="HeightController" type="Node" parent="." unique_id=1412356059]
+script = ExtResource("6_xctx3")
+sprite_path = NodePath("../AnimatedSprite2D")
+shadow_path = NodePath("../Shadow")
+
+[node name="PersonalSpace" type="Area2D" parent="." unique_id=635457850]
+collision_layer = 32
+collision_mask = 32
+script = ExtResource("10_47uun")
+push_strength = 600.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PersonalSpace" unique_id=1414176533]
+shape = SubResource("CircleShape2D_7sqvy")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1200099093]
+path_desired_distance = 10.0
+target_desired_distance = 16.0

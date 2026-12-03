@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://to5gyvacaa3a"]
+
+[ext_resource type="Script" uid="uid://cr77hbughhdef" path="res://scripts/RecipeUI.gd" id="1_hudvh"]
+[ext_resource type="PackedScene" uid="uid://b8mf2rdgqc22x" path="res://SlotUI.tscn" id="2_k0vpq"]
+
+[node name="RecipeEntry" type="PanelContainer" unique_id=1850771722 node_paths=PackedStringArray("icon_rect", "name_label", "amount_label", "ingredients_parent")]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_hudvh")
+icon_rect = NodePath("Box/Icon")
+name_label = NodePath("Box/Icon/Info/Name")
+amount_label = NodePath("Box/Icon/Info/Amount")
+ingredients_parent = NodePath("Box/Icon/Info/Ingredients")
+ingredient_scene = ExtResource("2_k0vpq")
+
+[node name="Box" type="HBoxContainer" parent="." unique_id=1696197751]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="Box" unique_id=2054092691]
+layout_mode = 2
+
+[node name="Info" type="VBoxContainer" parent="Box/Icon" unique_id=1408722405]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Name" type="Label" parent="Box/Icon/Info" unique_id=1351932636]
+layout_mode = 2
+
+[node name="Amount" type="Label" parent="Box/Icon/Info" unique_id=91179490]
+layout_mode = 2
+
+[node name="Ingredients" type="HBoxContainer" parent="Box/Icon/Info" unique_id=1851973223]
+layout_mode = 2

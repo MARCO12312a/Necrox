@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://qouexri5y7kt"]
+
+[ext_resource type="Script" uid="uid://ciudo73t02nt1" path="res://scripts/BurrowerEnemy.gd" id="1_burrow"]
+[ext_resource type="PackedScene" uid="uid://nm8j0uafr7um" path="res://scenes/HitParticles.tscn" id="2_particles"]
+[ext_resource type="PackedScene" path="res://scenes/EnemyBullet.tscn" id="3_bullet"]
+[ext_resource type="Texture2D" uid="uid://bs7pd6qjgi1ba" path="res://assets/png/shadows.png" id="5_shadow"]
+[ext_resource type="PackedScene" uid="uid://c8xjh7po3uvil" path="res://scenes/Health.tscn" id="6_health"]
+[ext_resource type="Script" uid="uid://wpo1qkcg1w0m" path="res://scripts/Hurtbox.gd" id="7_hurtbox"]
+[ext_resource type="SpriteFrames" uid="uid://c7ku3w0jiyk41" path="res://assets/png/enemies/machine gun/excavador_frames.tres" id="8_frames"]
+[ext_resource type="Script" uid="uid://b1eqs8faokwvu" path="res://scripts/SfxPlayer.gd" id="9_sfx"]
+[ext_resource type="AudioStream" uid="uid://74rluwvr5gvp" path="res://assets/MP3/disparo-enemigo.mp3" id="10_shot"]
+[ext_resource type="AudioStream" uid="uid://bgexhukys7kst" path="res://assets/MP3/terraria/Dig_0.wav" id="11_dig0"]
+[ext_resource type="AudioStream" uid="uid://bkpe12q7sg1yr" path="res://assets/MP3/terraria/Dig_1.wav" id="12_dig1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shadow"]
+atlas = ExtResource("5_shadow")
+region = Rect2(0, 0, 16, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_shadow"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shadow")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(60, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(120, 156)
+
+[node name="Excavador" type="CharacterBody2D" unique_id=1279173311 node_paths=PackedStringArray("muzzle", "shoot_sound", "emerge_sound", "burrow_sound")]
+collision_layer = 4
+script = ExtResource("1_burrow")
+hit_sound = &"GolpeMetal"
+muzzle_down = Vector2(6, 0)
+muzzle_side = Vector2(117, -39)
+projectile_scene = ExtResource("3_bullet")
+muzzle = NodePath("Muzzle")
+uses_attack_token = false
+burst_count = 10
+burst_interval = 0.2
+burst_spread_degrees = 8.0
+shoot_sound = NodePath("ShootSound")
+emerge_sound = NodePath("SonidoEmerger")
+burrow_sound = NodePath("SonidoEnterrar")
+hit_particles_scene = ExtResource("2_particles")
+can_intercept = false
+separation_strength = 0.0
+dodge_chance = 0.0
+dodges_melee = false
+dodges_projectiles = false
+knockback_friction = 2500.0
+
+[node name="Shadow" type="AnimatedSprite2D" parent="." unique_id=1621089802]
+position = Vector2(0, 88)
+scale = Vector2(8, 6)
+sprite_frames = SubResource("SpriteFrames_shadow")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=758042537]
+position = Vector2(0, 90)
+scale = Vector2(6, 6)
+sprite_frames = ExtResource("8_frames")
+animation = &"idle_down"
+offset = Vector2(0, -15.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=772804747]
+position = Vector2(0, 78)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Health" parent="." unique_id=859026537 instance=ExtResource("6_health")]
+max_health = 15
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1201535764 node_paths=PackedStringArray("health")]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("7_hurtbox")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=167917028]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1737678529]
+offset_left = -70.0
+offset_top = 100.0
+offset_right = 70.0
+offset_bottom = 106.0
+show_percentage = false
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1805635301]
+position = Vector2(6, 0)
+
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="." unique_id=608925630]
+stream = ExtResource("10_shot")
+max_polyphony = 8
+script = ExtResource("9_sfx")
+
+[node name="SonidoEmerger" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_dig0")
+volume_db = -2.0
+max_distance = 4000.0
+script = ExtResource("9_sfx")
+
+[node name="SonidoEnterrar" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_dig1")
+volume_db = -2.0
+max_distance = 4000.0
+script = ExtResource("9_sfx")

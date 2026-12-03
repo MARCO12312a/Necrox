@@ -1,0 +1,57 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" uid="uid://dub113502lban" path="res://scripts/RangedWeaponPivot.gd" id="1_p"]
+[ext_resource type="Texture2D" uid="uid://b81y51guwpxt1" path="res://assets/png/arm.png" id="2_arm"]
+[ext_resource type="Script" uid="uid://b1eqs8faokwvu" path="res://scripts/SfxPlayer.gd" id="3_sfx"]
+[ext_resource type="AudioStream" uid="uid://lpx7tfye8m3l" path="res://assets/MP3/terraria/Unlock.wav" id="4_rec"]
+[ext_resource type="AudioStream" path="res://assets/MP3/sin_balas.wav" id="5_vac"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arm"]
+atlas = ExtResource("2_arm")
+region = Rect2(0, 0, 4, 4)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_arm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_empty"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Arma" type="Node2D"]
+position = Vector2(0, 103)
+script = ExtResource("1_p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(50, 2)
+sprite_frames = SubResource("SpriteFrames_empty")
+
+[node name="Mano" type="AnimatedSprite2D" parent="."]
+position = Vector2(50, 2)
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_arm")
+
+[node name="SonidoDisparo" type="AudioStreamPlayer2D" parent="."]
+max_polyphony = 8
+script = ExtResource("3_sfx")
+pitch_variation = 0.06
+
+[node name="SonidoRecarga" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_rec")
+script = ExtResource("3_sfx")
+pitch_variation = 0.03
+
+[node name="SonidoVacio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_vac")
+script = ExtResource("3_sfx")

@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Sfx.gd" id="1_sfx"]
+[ext_resource type="Script" uid="uid://b1eqs8faokwvu" path="res://scripts/SfxPlayer.gd" id="2_player"]
+[ext_resource type="AudioStream" uid="uid://chld22ufpauxu" path="res://assets/MP3/terraria/Tink_0.wav" id="s_Tink_0"]
+[ext_resource type="AudioStream" uid="uid://cqevtryvfu1ms" path="res://assets/MP3/terraria/Tink_1.wav" id="s_Tink_1"]
+[ext_resource type="AudioStream" uid="uid://c5ot724mvnprk" path="res://assets/MP3/terraria/Tink_2.wav" id="s_Tink_2"]
+[ext_resource type="AudioStream" uid="uid://cg7rapyyyx3bo" path="res://assets/MP3/terraria/NPC_Hit_1.wav" id="s_NPC_Hit_1"]
+[ext_resource type="AudioStream" uid="uid://bhkyi4jvst75g" path="res://assets/MP3/terraria/NPC_Hit_4.wav" id="s_NPC_Hit_4"]
+[ext_resource type="AudioStream" uid="uid://p8af2axr2epc" path="res://assets/MP3/terraria/Coin_0.wav" id="s_Coin_0"]
+[ext_resource type="AudioStream" uid="uid://qgjuekfsfld4" path="res://assets/MP3/terraria/Coin_1.wav" id="s_Coin_1"]
+[ext_resource type="AudioStream" uid="uid://daqhymus60ebh" path="res://assets/MP3/terraria/Coin_2.wav" id="s_Coin_2"]
+[ext_resource type="AudioStream" uid="uid://usabpoqeiso5" path="res://assets/MP3/terraria/Coin_3.wav" id="s_Coin_3"]
+[ext_resource type="AudioStream" uid="uid://diwlghrbbk2dr" path="res://assets/MP3/terraria/Coin_4.wav" id="s_Coin_4"]
+[ext_resource type="AudioStream" uid="uid://oqey8frtdefn" path="res://assets/MP3/terraria/Player_Hit_0.wav" id="s_Player_Hit_0"]
+[ext_resource type="AudioStream" uid="uid://dfad1ethjm5w2" path="res://assets/MP3/terraria/Player_Hit_1.wav" id="s_Player_Hit_1"]
+[ext_resource type="AudioStream" uid="uid://csk0ccj58krcw" path="res://assets/MP3/terraria/Player_Hit_2.wav" id="s_Player_Hit_2"]
+[ext_resource type="AudioStream" uid="uid://ccnrupwmb2ooa" path="res://assets/MP3/terraria/Player_Killed.wav" id="s_Player_Killed"]
+[ext_resource type="AudioStream" uid="uid://b1nvsp7kdglyt" path="res://assets/MP3/terraria/Double_Jump.wav" id="s_Double_Jump"]
+[ext_resource type="AudioStream" uid="uid://527n0d03c6gb" path="res://assets/MP3/terraria/Splash_1.wav" id="s_Splash_1"]
+[ext_resource type="AudioStream" uid="uid://b2enxxfrf3hc1" path="res://assets/MP3/terraria/Menu_Open.wav" id="s_Menu_Open"]
+[ext_resource type="AudioStream" uid="uid://bpjgec72bq61f" path="res://assets/MP3/terraria/Menu_Close.wav" id="s_Menu_Close"]
+[ext_resource type="AudioStream" uid="uid://rp0rmb04htdg" path="res://assets/MP3/terraria/Item_14.wav" id="s_Item_14"]
+[ext_resource type="AudioStream" uid="uid://ce4fywruqbrg7" path="res://assets/MP3/terraria/Item_62.wav" id="s_Item_62"]
+[ext_resource type="AudioStream" uid="uid://bgexhukys7kst" path="res://assets/MP3/terraria/Dig_0.wav" id="s_Dig_0"]
+[ext_resource type="AudioStream" uid="uid://bkpe12q7sg1yr" path="res://assets/MP3/terraria/Dig_1.wav" id="s_Dig_1"]
+[ext_resource type="AudioStream" uid="uid://lpx7tfye8m3l" path="res://assets/MP3/terraria/Unlock.wav" id="s_Unlock"]
+[ext_resource type="AudioStream" uid="uid://bfadx5aw56eft" path="res://assets/MP3/terraria/Item_34.wav" id="s_Item_34"]
+[ext_resource type="AudioStream" uid="uid://diljteonk01f2" path="res://assets/MP3/terraria/Item_20.wav" id="s_Item_20"]
+
+[sub_resource type="AudioStreamRandomizer" id="Rnd_ImpactoPared"]
+random_pitch = 1.0
+streams_count = 3
+stream_0/stream = ExtResource("s_Tink_0")
+stream_1/stream = ExtResource("s_Tink_1")
+stream_2/stream = ExtResource("s_Tink_2")
+
+[sub_resource type="AudioStreamRandomizer" id="Rnd_Moneda"]
+random_pitch = 1.0
+streams_count = 5
+stream_0/stream = ExtResource("s_Coin_0")
+stream_1/stream = ExtResource("s_Coin_1")
+stream_2/stream = ExtResource("s_Coin_2")
+stream_3/stream = ExtResource("s_Coin_3")
+stream_4/stream = ExtResource("s_Coin_4")
+
+[sub_resource type="AudioStreamRandomizer" id="Rnd_GolpeJugador"]
+random_pitch = 1.0
+streams_count = 3
+stream_0/stream = ExtResource("s_Player_Hit_0")
+stream_1/stream = ExtResource("s_Player_Hit_1")
+stream_2/stream = ExtResource("s_Player_Hit_2")
+
+[node name="Sfx" type="Node"]
+script = ExtResource("1_sfx")
+
+[node name="ImpactoPared" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("Rnd_ImpactoPared")
+volume_db = -12.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.12
+volume_variation_db = 1.0
+
+[node name="GolpeCarne" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_NPC_Hit_1")
+volume_db = -5.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.1
+volume_variation_db = 1.0
+
+[node name="GolpeMetal" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_NPC_Hit_4")
+volume_db = -5.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.1
+volume_variation_db = 1.0
+
+[node name="Moneda" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("Rnd_Moneda")
+volume_db = -9.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.06
+volume_variation_db = 1.0
+
+[node name="GolpeJugador" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("Rnd_GolpeJugador")
+volume_db = 0.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.05
+volume_variation_db = 1.0
+
+[node name="MuerteJugador" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Player_Killed")
+volume_db = 0.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.0
+volume_variation_db = 1.0
+
+[node name="Rodar" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Double_Jump")
+volume_db = -9.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.08
+volume_variation_db = 1.0
+
+[node name="AvisoAparicion" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Splash_1")
+volume_db = -12.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.15
+volume_variation_db = 1.0
+
+[node name="AbrirInventario" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Menu_Open")
+volume_db = -6.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.0
+volume_variation_db = 1.0
+
+[node name="CerrarInventario" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Menu_Close")
+volume_db = -6.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.0
+volume_variation_db = 1.0
+
+[node name="ExplosionCohete" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Item_14")
+volume_db = 0.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.08
+volume_variation_db = 1.0
+
+[node name="ExplosionGranada" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Item_62")
+volume_db = 0.0
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.08
+volume_variation_db = 1.0
+
+[node name="RomperMadera" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Dig_1")
+volume_db = -2.0
+pitch_scale = 0.8
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.12
+volume_variation_db = 1.0
+
+[node name="GolpeMadera" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Dig_0")
+volume_db = -6.0
+pitch_scale = 1.2
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.12
+volume_variation_db = 1.0
+
+[node name="Palanca" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Unlock")
+volume_db = -2.0
+pitch_scale = 0.8
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.0
+volume_variation_db = 1.0
+
+[node name="TrampaFuego" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Item_34")
+volume_db = -8.0
+pitch_scale = 0.8
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.1
+volume_variation_db = 1.0
+
+[node name="Pinchos" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Tink_1")
+volume_db = -3.0
+pitch_scale = 0.7
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.08
+volume_variation_db = 1.0
+
+[node name="Mecha" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("s_Item_20")
+volume_db = -6.0
+pitch_scale = 1.6
+max_distance = 4500.0
+script = ExtResource("2_player")
+pitch_variation = 0.05
+volume_variation_db = 1.0

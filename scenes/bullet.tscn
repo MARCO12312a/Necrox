@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://snp7he0qqiw2"]
+
+[ext_resource type="Script" uid="uid://cpcfjvq7x5d8k" path="res://scripts/bullet.gd" id="1_y25gk"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/bala_jugador.png" id="2_bala"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/luz_suave.tres" id="3_luz"]
+[ext_resource type="Script" path="res://scripts/PixelTrail.gd" id="4_trail"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_trail"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1soa"]
+size = Vector2(41, 8)
+
+[node name="Area2D" type="Area2D" unique_id=1148638695 groups=["hitbox"]]
+z_index = 6
+collision_layer = 0
+collision_mask = 17
+script = ExtResource("1_y25gk")
+
+[node name="Trail" type="Node2D" parent="."]
+z_index = 5
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_trail")
+script = ExtResource("4_trail")
+length = 90.0
+color = Color(1.4, 0.7, 0.25, 0.65)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1.8, 1.5, 1.2, 1)
+material = SubResource("CanvasItemMaterial_glow")
+scale = Vector2(10, 10)
+texture = ExtResource("2_bala")
+offset = Vector2(-1, 0)
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(1, 0.62, 0.3, 1)
+energy = 0.7
+texture = ExtResource("3_luz")
+texture_scale = 1.4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1701517565]
+shape = SubResource("RectangleShape2D_a1soa")

@@ -1,0 +1,139 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/MysteryBox.gd" id="1_box"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/caja.png" id="2_body"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/caja_tapa.png" id="3_lid"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/luz_suave.tres" id="4_light"]
+[ext_resource type="Script" uid="uid://b1eqs8faokwvu" path="res://scripts/SfxPlayer.gd" id="5_sfx"]
+[ext_resource type="AudioStream" uid="uid://b4hv5rjnkgu5f" path="res://assets/MP3/terraria/Menu_Tick.wav" id="6_giro"]
+[ext_resource type="AudioStream" uid="uid://ugsdeqg4qfje" path="res://assets/MP3/terraria/Coins.wav" id="7_abrir"]
+[ext_resource type="AudioStream" path="res://assets/MP3/caja_arma.wav" id="8_arma"]
+[ext_resource type="AudioStream" path="res://assets/MP3/sin_creditos.wav" id="9_error"]
+[ext_resource type="Resource" path="res://ITEMS/pistola.tres" id="10_pistola"]
+[ext_resource type="Resource" path="res://ITEMS/espada.tres" id="11_espada"]
+[ext_resource type="Script" path="res://scripts/ItemData.gd" id="12_itemdata"]
+[ext_resource type="Resource" path="res://ITEMS/armas/pistola_chispa.tres" id="w0_pistola_chispa"]
+[ext_resource type="Resource" path="res://ITEMS/armas/mosquete.tres" id="w1_mosquete"]
+[ext_resource type="Resource" path="res://ITEMS/armas/revolver.tres" id="w2_revolver"]
+[ext_resource type="Resource" path="res://ITEMS/armas/pistola_semi.tres" id="w3_pistola_semi"]
+[ext_resource type="Resource" path="res://ITEMS/armas/sepulturero.tres" id="w4_sepulturero"]
+[ext_resource type="Resource" path="res://ITEMS/armas/red_ryder.tres" id="w5_red_ryder"]
+[ext_resource type="Resource" path="res://ITEMS/armas/escopeta_doble.tres" id="w6_escopeta_doble"]
+[ext_resource type="Resource" path="res://ITEMS/armas/escopeta_cuadruple.tres" id="w7_escopeta_cuadruple"]
+[ext_resource type="Resource" path="res://ITEMS/armas/escopeta.tres" id="w8_escopeta"]
+[ext_resource type="Resource" path="res://ITEMS/armas/escopeta_tactica.tres" id="w9_escopeta_tactica"]
+[ext_resource type="Resource" path="res://ITEMS/armas/uzi.tres" id="w10_uzi"]
+[ext_resource type="Resource" path="res://ITEMS/armas/fusil_asalto.tres" id="w11_fusil_asalto"]
+[ext_resource type="Resource" path="res://ITEMS/armas/francotirador.tres" id="w12_francotirador"]
+[ext_resource type="Resource" path="res://ITEMS/armas/minitiburon.tres" id="w13_minitiburon"]
+[ext_resource type="Resource" path="res://ITEMS/armas/ametralladora.tres" id="w14_ametralladora"]
+[ext_resource type="Resource" path="res://ITEMS/armas/lanzagranadas.tres" id="w15_lanzagranadas"]
+[ext_resource type="Resource" path="res://ITEMS/armas/lanzacohetes.tres" id="w16_lanzacohetes"]
+[ext_resource type="Resource" path="res://ITEMS/armas/lanzallamas.tres" id="w17_lanzallamas"]
+[ext_resource type="Resource" path="res://ITEMS/armas/arpon.tres" id="w18_arpon"]
+[ext_resource type="Resource" path="res://ITEMS/armas/cerbatana.tres" id="w19_cerbatana"]
+[ext_resource type="Resource" path="res://ITEMS/armas/pistola_dardos.tres" id="w20_pistola_dardos"]
+[ext_resource type="Resource" path="res://ITEMS/armas/rifle_dardos.tres" id="w21_rifle_dardos"]
+[ext_resource type="AudioStream" uid="uid://dfb3dubdb3mmu" path="res://assets/MP3/terraria/Grab.wav" id="13_grab"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_box"]
+size = Vector2(240, 80)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glow"]
+light_mode = 1
+
+[node name="CajaMisteriosa" type="StaticBody2D" node_paths=PackedStringArray("lid", "display", "display_name", "prompt", "glow", "roll_sound", "open_sound", "reveal_sound", "error_sound", "grab_sound") groups=["nav_fuente"]]
+script = ExtResource("1_box")
+weapons = Array[ExtResource("12_itemdata")]([ExtResource("w0_pistola_chispa"), ExtResource("w1_mosquete"), ExtResource("w2_revolver"), ExtResource("w3_pistola_semi"), ExtResource("w4_sepulturero"), ExtResource("w5_red_ryder"), ExtResource("w6_escopeta_doble"), ExtResource("w7_escopeta_cuadruple"), ExtResource("w8_escopeta"), ExtResource("w9_escopeta_tactica"), ExtResource("w10_uzi"), ExtResource("w11_fusil_asalto"), ExtResource("w12_francotirador"), ExtResource("w13_minitiburon"), ExtResource("w14_ametralladora"), ExtResource("w15_lanzagranadas"), ExtResource("w16_lanzacohetes"), ExtResource("w17_lanzallamas"), ExtResource("w18_arpon"), ExtResource("w19_cerbatana"), ExtResource("w20_pistola_dardos"), ExtResource("w21_rifle_dardos"), ExtResource("11_espada")])
+weights = PackedFloat32Array(1.2, 1.0, 1.2, 1.2, 1.0, 1.1, 1.0, 0.8, 1.0, 0.8, 0.9, 0.8, 0.5, 0.8, 0.45, 0.6, 0.45, 0.5, 0.8, 1.0, 1.0, 0.8, 0.6)
+lid = NodePath("Tapa")
+display = NodePath("Arma")
+display_name = NodePath("NombreArma")
+prompt = NodePath("Aviso")
+glow = NodePath("Luz")
+roll_sound = NodePath("SonidoGiro")
+open_sound = NodePath("SonidoAbrir")
+reveal_sound = NodePath("SonidoArma")
+error_sound = NodePath("SonidoError")
+grab_sound = NodePath("SonidoAgarrar")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_box")
+
+[node name="Cuerpo" type="Sprite2D" parent="."]
+scale = Vector2(10, 10)
+texture = ExtResource("2_body")
+
+[node name="Tapa" type="Node2D" parent="."]
+position = Vector2(0, -55)
+
+[node name="Sprite" type="Sprite2D" parent="Tapa"]
+position = Vector2(0, -25)
+scale = Vector2(10, 10)
+texture = ExtResource("3_lid")
+
+[node name="Luz" type="PointLight2D" parent="."]
+position = Vector2(0, -60)
+color = Color(1, 0.78, 0.35, 1)
+energy = 1.2
+texture = ExtResource("4_light")
+texture_scale = 3.5
+
+[node name="Arma" type="Sprite2D" parent="."]
+z_index = 30
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_glow")
+position = Vector2(0, -80)
+
+[node name="NombreArma" type="Label" parent="."]
+z_index = 30
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_left = -300.0
+offset_top = -350.0
+offset_right = 300.0
+offset_bottom = -300.0
+theme_override_colors/font_color = Color(1, 0.86, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+
+[node name="Aviso" type="Label" parent="."]
+z_index = 30
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_top = 110.0
+offset_bottom = 150.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+
+[node name="SonidoGiro" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_giro")
+max_polyphony = 3
+script = ExtResource("5_sfx")
+pitch_variation = 0.15
+
+[node name="SonidoAbrir" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_abrir")
+script = ExtResource("5_sfx")
+
+[node name="SonidoArma" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_arma")
+script = ExtResource("5_sfx")
+pitch_variation = 0.0
+
+[node name="SonidoError" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_error")
+script = ExtResource("5_sfx")
+pitch_variation = 0.0
+
+[node name="SonidoAgarrar" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("13_grab")
+script = ExtResource("5_sfx")
+pitch_variation = 0.04

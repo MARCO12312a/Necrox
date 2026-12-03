@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://xefoa7bkw8w2"]
+
+[ext_resource type="Script" uid="uid://c58nu5qmybydd" path="res://scripts/Fists.gd" id="1_yqept"]
+[ext_resource type="Texture2D" uid="uid://b81y51guwpxt1" path="res://assets/png/arm.png" id="2_kyshq"]
+[ext_resource type="Texture2D" uid="uid://btcyh05ifpept" path="res://assets/png/trailpuños-Sheet.png" id="3_kyshq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cyof"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ys8o"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(352, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1nfu"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(384, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbk16"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(416, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nl2h7"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qce8"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phwh5"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2xrc"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xf31b"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_laxri"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ics4"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtpie"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sn3gu"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxe5h"]
+atlas = ExtResource("3_kyshq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yqept"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cyof")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ys8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l1nfu")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_rbk16")
+}],
+"loop": 0,
+"name": &"charge_hit",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nl2h7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6qce8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phwh5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a2xrc")
+}],
+"loop": 0,
+"name": &"charge_whiff",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xf31b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_laxri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ics4")
+}, {
+"duration": 4.0,
+"texture": SubResource("AtlasTexture_xtpie")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sn3gu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxe5h")
+}],
+"loop": 0,
+"name": &"whiff",
+"speed": 15.0
+}]
+
+[node name="Fists" type="Node2D" unique_id=1022745856 node_paths=PackedStringArray("fx_sprite", "fist_sprite")]
+position = Vector2(0, 43)
+script = ExtResource("1_yqept")
+hit_mask = 16
+fx_sprite = NodePath("FxSprite")
+fist_sprite = NodePath("FistSprite")
+punch_range = 150.0
+punch_reach = 120.0
+max_hold_time = 3.0
+charge_move_ratio = 0.5
+charge_pullback = 40.0
+heavy_range = 150.0
+heavy_reach = 150.0
+heavy_lunge_force = 400.0
+whiff_offset = 100.0
+
+[node name="FistSprite" type="Sprite2D" parent="." unique_id=243012392]
+position = Vector2(56.000008, -1.0842022e-19)
+scale = Vector2(10, 10)
+texture = ExtResource("2_kyshq")
+
+[node name="FxSprite" type="AnimatedSprite2D" parent="." unique_id=505135834]
+scale = Vector2(7, 7)
+sprite_frames = SubResource("SpriteFrames_yqept")
+animation = &"hit"

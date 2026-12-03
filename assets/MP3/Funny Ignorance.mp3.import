@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ckrfjtk6qq2bt"
+path="res://.godot/imported/Funny Ignorance.mp3-19a8727f0df997d77b52717128efc8fd.mp3str"
+
+[deps]
+
+source_file="res://assets/MP3/Funny Ignorance.mp3"
+dest_files=["res://.godot/imported/Funny Ignorance.mp3-19a8727f0df997d77b52717128efc8fd.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

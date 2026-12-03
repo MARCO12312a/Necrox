@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://b0iirhc000kk4"]
+
+[ext_resource type="Script" uid="uid://cxxdmnrlg6ras" path="res://scripts/InventoryUI.gd" id="1_5k7bx"]
+[ext_resource type="PackedScene" uid="uid://b8mf2rdgqc22x" path="res://SlotUI.tscn" id="2_xbn6v"]
+[ext_resource type="Script" uid="uid://bhy3y60do8psg" path="res://scripts/CraftingUI.gd" id="3_xbn6v"]
+[ext_resource type="Script" uid="uid://dc02t02qmmriq" path="res://scripts/Recipe.gd" id="4_kxij4"]
+[ext_resource type="Script" uid="uid://b66d80aefi6b0" path="res://scripts/RecipeIngredient.gd" id="5_kofuh"]
+[ext_resource type="Resource" uid="uid://cs0045sp4yrid" path="res://ITEMS/cobre.tres" id="6_3beke"]
+[ext_resource type="Resource" uid="uid://dtnbyymhud7jy" path="res://ITEMS/espada.tres" id="7_kot4j"]
+[ext_resource type="PackedScene" uid="uid://to5gyvacaa3a" path="res://scenes/RecipeEntry.tscn" id="8_kofuh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lejqq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iq2t1"]
+bg_color = Color(0.6, 0.93333334, 0.6, 1)
+
+[sub_resource type="Resource" id="Resource_veqn4"]
+script = ExtResource("5_kofuh")
+item = ExtResource("6_3beke")
+amount = 3
+metadata/_custom_type_script = "uid://b66d80aefi6b0"
+
+[sub_resource type="Resource" id="Resource_ikci5"]
+script = ExtResource("4_kxij4")
+result = ExtResource("7_kot4j")
+ingredients = Array[ExtResource("5_kofuh")]([SubResource("Resource_veqn4")])
+metadata/_custom_type_script = "uid://dc02t02qmmriq"
+
+[node name="InventoryWindow" type="Control" unique_id=2134295681 node_paths=PackedStringArray("backpack_grid")]
+layout_mode = 3
+anchor_left = 0.093
+anchor_top = 0.11400001
+anchor_right = 0.90900004
+anchor_bottom = 0.89300007
+offset_left = -3.5599976
+offset_top = -7.6200104
+offset_right = -0.2800293
+offset_bottom = 0.059936523
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5k7bx")
+slot_scene = ExtResource("2_xbn6v")
+backpack_grid = NodePath("Layout/BackpackPanel/BackpackGrid")
+
+[node name="Layout" type="HBoxContainer" parent="." unique_id=1855945887]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.066
+anchor_top = 0.019000001
+anchor_right = 0.522
+anchor_bottom = 0.933
+offset_left = 0.62000275
+offset_top = -7.6310005
+offset_right = 861.45996
+offset_bottom = 0.8829956
+
+[node name="BackpackPanel" type="PanelContainer" parent="Layout" unique_id=1573118394]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_lejqq")
+
+[node name="BackpackGrid" type="GridContainer" parent="Layout/BackpackPanel" unique_id=574997795]
+layout_mode = 2
+columns = 5
+
+[node name="CraftingPanel" type="PanelContainer" parent="Layout" unique_id=62250578 node_paths=PackedStringArray("recipes_parent")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_iq2t1")
+script = ExtResource("3_xbn6v")
+recipes = Array[ExtResource("4_kxij4")]([SubResource("Resource_ikci5")])
+recipe_scene = ExtResource("8_kofuh")
+recipes_parent = NodePath("Scroll/RecipeList")
+
+[node name="Scroll" type="ScrollContainer" parent="Layout/CraftingPanel" unique_id=1811606264]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="RecipeList" type="VBoxContainer" parent="Layout/CraftingPanel/Scroll" unique_id=733877947]
+layout_mode = 2
+size_flags_horizontal = 3

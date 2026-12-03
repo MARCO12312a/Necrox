@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cmxeg7h4bf1ww"]
+
+[ext_resource type="Script" uid="uid://edwfc2id4nn6" path="res://scripts/ItemData.gd" id="1_ef1mo"]
+[ext_resource type="PackedScene" uid="uid://75s62nsiciop" path="res://scenes/Pistol_test.tscn" id="2_yk7fg"]
+
+[resource]
+script = ExtResource("1_ef1mo")
+id = &"pistola"
+display_name = "Pistola"
+weapon_scene = ExtResource("2_yk7fg")
+metadata/_custom_type_script = "uid://edwfc2id4nn6"

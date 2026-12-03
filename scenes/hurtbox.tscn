@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://3x8ugxcdfp4e"]
+
+[ext_resource type="Script" uid="uid://wpo1qkcg1w0m" path="res://scripts/Hurtbox.gd" id="1_id7pq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbgi4"]
+size = Vector2(4.5200005, 6.1600003)
+
+[node name="HurtBox" type="Area2D" unique_id=978925187 node_paths=PackedStringArray("health")]
+scale = Vector2(5, 5)
+script = ExtResource("1_id7pq")
+health = NodePath("")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=798590690]
+position = Vector2(0.30000028, 2.2000005)
+scale = Vector2(4.9999995, 4.9999995)
+shape = SubResource("RectangleShape2D_tbgi4")

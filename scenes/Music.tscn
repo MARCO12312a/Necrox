@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/Music.gd" id="1_music"]
+[ext_resource type="AudioStream" path="res://assets/MP3/musica/menu_lounge.ogg" id="2_menu"]
+[ext_resource type="AudioStream" path="res://assets/MP3/musica/carne_viva.ogg" id="3_carne"]
+[ext_resource type="AudioStream" path="res://assets/MP3/musica/latido_fosa.ogg" id="4_latido"]
+[ext_resource type="AudioStream" path="res://assets/MP3/musica/oleada_maldita.ogg" id="5_maldita"]
+
+[node name="Music" type="Node"]
+script = ExtResource("1_music")
+menu_track = ExtResource("2_menu")
+game_tracks = Array[AudioStream]([ExtResource("3_carne"), ExtResource("4_latido")])
+curse_track = ExtResource("5_maldita")

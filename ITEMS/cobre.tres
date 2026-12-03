@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cs0045sp4yrid"]
+
+[ext_resource type="Texture2D" uid="uid://b7uqwkmchn4sl" path="res://icon.svg" id="1_h2s6y"]
+[ext_resource type="Script" uid="uid://edwfc2id4nn6" path="res://scripts/ItemData.gd" id="1_smpkv"]
+
+[resource]
+script = ExtResource("1_smpkv")
+id = &"cobre"
+display_name = "Cobre"
+icon = ExtResource("1_h2s6y")
+metadata/_custom_type_script = "uid://edwfc2id4nn6"

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://nm8j0uafr7um"]
+
+[ext_resource type="Script" uid="uid://damd58wwc4xxd" path="res://scripts/hit_particles.gd" id="1_4htlv"]
+[ext_resource type="Texture2D" uid="uid://dsoxsrj07paop" path="res://assets/png/Sprite-0004.png" id="1_ob6n4"]
+
+[sub_resource type="Curve" id="Curve_ob6n4"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.384798, 10.969376), 0.0, 0.0, 0, 0, Vector2(0.901425, 91.32651), 0.0, 0.0, 0, 0, Vector2(1, 92.60202), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[node name="HitParticles" type="CPUParticles2D" unique_id=718208144]
+z_index = -1
+emitting = false
+amount = 15
+texture = ExtResource("1_ob6n4")
+lifetime = 10.0
+one_shot = true
+explosiveness = 1.0
+gravity = Vector2(0, 50)
+initial_velocity_min = 3200.0
+initial_velocity_max = 3500.0
+damping_min = 400.0
+damping_max = 500.0
+damping_curve = SubResource("Curve_ob6n4")
+scale_amount_min = 4.0
+scale_amount_max = 5.0
+script = ExtResource("1_4htlv")

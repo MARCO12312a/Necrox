@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dfnmgxgvhdvbd"]
+
+[ext_resource type="Texture2D" uid="uid://bau0cif3df0gx" path="res://assets/png/hotbars/hot bar meat.png" id="1_4w0l1"]
+[ext_resource type="Script" uid="uid://cy0p6crys0dy2" path="res://scripts/HotbarUI.gd" id="1_46ydy"]
+[ext_resource type="PackedScene" uid="uid://b8mf2rdgqc22x" path="res://SlotUI.tscn" id="2_npc5o"]
+[ext_resource type="Texture2D" path="res://assets/png/hotbars/candado.png" id="3_lock"]
+
+[node name="FondoHotbar" type="TextureRect" unique_id=1940761535 node_paths=PackedStringArray("slots_parent")]
+custom_minimum_size = Vector2(147, 43)
+anchors_preset = -1
+anchor_left = 0.30600002
+anchor_top = 0.785
+anchor_right = 0.689
+anchor_bottom = 0.984
+offset_left = 295.47998
+offset_top = 170.20001
+offset_right = -292.88
+offset_bottom = -1.7199707
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(5, 5)
+pivot_offset = Vector2(73.5, 43)
+texture = ExtResource("1_4w0l1")
+script = ExtResource("1_46ydy")
+slot_scene = ExtResource("2_npc5o")
+slots_parent = NodePath("Slots")
+lock_texture = ExtResource("3_lock")
+max_magnification = 1.25
+spread = 0.6
+idle_alpha = 0.55
+
+[node name="Slots" type="HBoxContainer" parent="." unique_id=1489051925]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.041
+anchor_top = 0.5
+anchor_right = 0.95900005
+anchor_bottom = 0.86
+offset_left = -0.02699995
+offset_top = -0.5
+offset_right = 0.026992798
+offset_bottom = 0.020000458
+theme_override_constants/separation = 1

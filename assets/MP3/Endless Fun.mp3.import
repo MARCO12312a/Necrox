@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d2n2r2r0oo0ov"
+path="res://.godot/imported/Endless Fun.mp3-db27865532382f99096c9a43f0a0b111.mp3str"
+
+[deps]
+
+source_file="res://assets/MP3/Endless Fun.mp3"
+dest_files=["res://.godot/imported/Endless Fun.mp3-db27865532382f99096c9a43f0a0b111.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

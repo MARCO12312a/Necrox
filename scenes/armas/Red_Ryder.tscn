@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/armas/ArmaBase.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://s242am5bg7ui" path="res://scripts/ranged_weapon_data.gd" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/png/armas/Red_Ryder.png" id="3_tex"]
+[ext_resource type="PackedScene" path="res://scenes/balas/Balin.tscn" id="4_bullet"]
+[ext_resource type="AudioStream" path="res://assets/MP3/balin.wav" id="5_snd"]
+
+[sub_resource type="Resource" id="Resource_data"]
+script = ExtResource("2_data")
+weapon_name = "Red Ryder"
+damage_amount = 1
+bullet_scene = ExtResource("4_bullet")
+muzzle_offset = 167.0
+sprite = ExtResource("3_tex")
+sprite_scale = 3.0
+grip = Vector2(16, 8)
+muzzle_rise = 10.5
+shoot_sound = ExtResource("5_snd")
+shoot_pitch = 1.0
+fire_rate = 0.12
+proyectile_speed = 1900
+magazine_size = 20
+max_reserve = 200
+reload_time = 1.0
+knockback_force = 60
+spread_degrees = 3
+hitstop_duration = 0.0
+shake_trauma = 0.03
+
+[node name="Red_Ryder" instance=ExtResource("1_base")]
+current_weapon = SubResource("Resource_data")

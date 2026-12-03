@@ -1,0 +1,262 @@
+[gd_scene format=3 uid="uid://ijknvm3xauy1"]
+
+[ext_resource type="Script" uid="uid://dfowt7tpu2ce1" path="res://scripts/TitleScreen.gd" id="1_title"]
+[ext_resource type="Shader" uid="uid://cglr3jw2peaip" path="res://scripts/crt_screen.gdshader" id="2_crt"]
+
+[sub_resource type="Gradient" id="Gradient_dust"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crt"]
+shader = ExtResource("2_crt")
+shader_parameter/scanline_count = 270.0
+shader_parameter/scanline_strength = 0.3
+shader_parameter/noise_strength = 0.06
+shader_parameter/noise_pixel_size = 4.0
+shader_parameter/static_amount = 0.0
+shader_parameter/aberration_pixels = 2.0
+shader_parameter/roll_speed = 0.06
+shader_parameter/roll_strength = 0.05
+shader_parameter/flicker_strength = 0.05
+shader_parameter/tear_amount = 0.0
+shader_parameter/vignette_strength = 1.1
+shader_parameter/curvature = 0.08
+shader_parameter/tint = Color(0.85, 1, 0.9, 1)
+
+[node name="TitleScreen" type="Control" unique_id=2118838296]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Dust" type="CPUParticles2D" parent="." unique_id=1870489537]
+position = Vector2(960, 540)
+amount = 45
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(960, 540)
+direction = Vector2(0.3, -1)
+spread = 60.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 25.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color_ramp = SubResource("Gradient_dust")
+
+[node name="TitleRed" type="Label" parent="." unique_id=1174417829]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 170.0
+offset_bottom = 330.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 150
+text = "NECROX"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleCyan" type="Label" parent="." unique_id=1982859082]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 170.0
+offset_bottom = 330.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.1, 1, 1, 1)
+theme_override_font_sizes/font_size = 150
+text = "NECROX"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="." unique_id=1199427481]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 170.0
+offset_bottom = 330.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 150
+text = "NECROX"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=290082834]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -10.0
+offset_right = 400.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Play" type="Label" parent="Menu" unique_id=108072964]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "PLAY"
+horizontal_alignment = 1
+
+[node name="Endless" type="Label" parent="Menu" unique_id=877035786]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "ENDLESS"
+horizontal_alignment = 1
+
+[node name="Credits" type="Label" parent="Menu" unique_id=937181687]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="." unique_id=533698572]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = 320.0
+offset_right = 500.0
+offset_bottom = 370.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "CURRENTLY UNAVAILABLE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreditsPanel" type="VBoxContainer" parent="." unique_id=257150484]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -170.0
+offset_right = 600.0
+offset_bottom = 390.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="CreditsTitle" type="Label" parent="CreditsPanel" unique_id=602828350]
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CreditsPanel" unique_id=1244332141]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Marco" type="Label" parent="CreditsPanel" unique_id=1214509442]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "MARCO - PROGRAMMER"
+horizontal_alignment = 1
+
+[node name="Tauro" type="Label" parent="CreditsPanel" unique_id=990816609]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "TAURO - ARTIST"
+horizontal_alignment = 1
+
+[node name="Spacer2" type="Control" parent="CreditsPanel" unique_id=420451978]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Back" type="Label" parent="CreditsPanel" unique_id=42028723]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "< BACK"
+horizontal_alignment = 1
+
+[node name="RecDot" type="ColorRect" parent="." unique_id=982452271]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 96.0
+offset_top = 96.0
+offset_right = 124.0
+offset_bottom = 124.0
+color = Color(0.9, 0.05, 0.05, 1)
+
+[node name="Rec" type="Label" parent="." unique_id=1890928524]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 140.0
+offset_top = 82.0
+offset_right = 320.0
+offset_bottom = 138.0
+theme_override_font_sizes/font_size = 44
+text = "REC"
+vertical_alignment = 1
+
+[node name="Cam" type="Label" parent="." unique_id=2002099071]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 82.0
+offset_right = -96.0
+offset_bottom = 138.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 44
+text = "CAM 01"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Clock" type="Label" parent="." unique_id=1636112357]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -138.0
+offset_right = 420.0
+offset_bottom = -82.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 44
+text = "03:00:00"
+vertical_alignment = 1
+
+[node name="CRTLayer" type="CanvasLayer" parent="." unique_id=27912029]
+layer = 10
+
+[node name="CRT" type="ColorRect" parent="CRTLayer" unique_id=454025163]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_crt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

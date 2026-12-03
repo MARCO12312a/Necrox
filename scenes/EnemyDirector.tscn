@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cts6eevtl1jl"]
+
+[ext_resource type="Script" uid="uid://cj5fqk5fcbi4x" path="res://scripts/EnemyDirector.gd" id="1_02tqk"]
+
+[node name="Node" type="Node" unique_id=816409122]
+script = ExtResource("1_02tqk")

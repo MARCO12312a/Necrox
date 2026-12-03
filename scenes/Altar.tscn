@@ -1,0 +1,56 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/Altar.gd" id="1_altar"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/altar.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/luz_suave.tres" id="3_light"]
+[ext_resource type="Script" uid="uid://b1eqs8faokwvu" path="res://scripts/SfxPlayer.gd" id="4_sfx"]
+[ext_resource type="AudioStream" uid="uid://b282ng0hr86iw" path="res://assets/MP3/terraria/Item_8.wav" id="5_buy"]
+[ext_resource type="AudioStream" path="res://assets/MP3/sin_creditos.wav" id="6_error"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_altar"]
+size = Vector2(220, 90)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="Altar" type="StaticBody2D" node_paths=PackedStringArray("prompt", "glow", "buy_sound", "error_sound") groups=["nav_fuente"]]
+script = ExtResource("1_altar")
+prompt = NodePath("Aviso")
+glow = NodePath("Luz")
+buy_sound = NodePath("SonidoCompra")
+error_sound = NodePath("SonidoError")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 30)
+shape = SubResource("RectangleShape2D_altar")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(10, 10)
+texture = ExtResource("2_tex")
+
+[node name="Luz" type="PointLight2D" parent="."]
+position = Vector2(0, -60)
+color = Color(1, 0.12, 0.08, 1)
+energy = 1.3
+texture = ExtResource("3_light")
+texture_scale = 3.5
+
+[node name="Aviso" type="Label" parent="."]
+z_index = 30
+z_as_relative = false
+material = SubResource("CanvasItemMaterial_unshaded")
+offset_top = 110.0
+offset_bottom = 150.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 34
+
+[node name="SonidoCompra" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_buy")
+script = ExtResource("4_sfx")
+pitch_variation = 0.0
+
+[node name="SonidoError" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_error")
+script = ExtResource("4_sfx")
+pitch_variation = 0.0

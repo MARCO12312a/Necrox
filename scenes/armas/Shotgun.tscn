@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/armas/ArmaBase.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://s242am5bg7ui" path="res://scripts/ranged_weapon_data.gd" id="2_data"]
+[ext_resource type="Texture2D" path="res://assets/png/armas/Shotgun.png" id="3_tex"]
+[ext_resource type="PackedScene" path="res://scenes/balas/Perdigon.tscn" id="4_bullet"]
+[ext_resource type="AudioStream" uid="uid://dhmoq1hj2cfhd" path="res://assets/MP3/terraria/Item_36.wav" id="5_snd"]
+
+[sub_resource type="Resource" id="Resource_data"]
+script = ExtResource("2_data")
+weapon_name = "Escopeta"
+damage_amount = 1
+bullet_scene = ExtResource("4_bullet")
+muzzle_offset = 134.0
+sprite = ExtResource("3_tex")
+sprite_scale = 3.0
+grip = Vector2(11, 8)
+muzzle_rise = 13.5
+shoot_sound = ExtResource("5_snd")
+shoot_pitch = 1.0
+fire_rate = 0.6
+proyectile_speed = 2100
+magazine_size = 6
+max_reserve = 54
+reload_time = 1.6
+knockback_force = 400
+automatic = false
+pellets = 6
+pellet_spread_degrees = 18
+speed_variation = 0.15
+move_slow = 0.25
+shake_trauma = 0.25
+hitstop_duration = 0.04
+
+[node name="Shotgun" instance=ExtResource("1_base")]
+current_weapon = SubResource("Resource_data")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dtnbyymhud7jy"]
+
+[ext_resource type="Texture2D" uid="uid://dyuqffi10b7w6" path="res://assets/png/tridente_1.png" id="1_b4c4v"]
+[ext_resource type="Script" uid="uid://edwfc2id4nn6" path="res://scripts/ItemData.gd" id="1_jxqpm"]
+[ext_resource type="PackedScene" uid="uid://cqcjauik8qogj" path="res://scenes/arma_testing.tscn" id="3_g0y33"]
+
+[resource]
+script = ExtResource("1_jxqpm")
+id = &"espada"
+display_name = "Espada"
+icon = ExtResource("1_b4c4v")
+weapon_scene = ExtResource("3_g0y33")
+metadata/_custom_type_script = "uid://edwfc2id4nn6"

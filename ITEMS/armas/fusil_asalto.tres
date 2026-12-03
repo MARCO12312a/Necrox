@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=4 format=3]
+
+[ext_resource type="Script" uid="uid://edwfc2id4nn6" path="res://scripts/ItemData.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://assets/png/armas/Clockwork_Assault_Rifle.png" id="2_icon"]
+[ext_resource type="PackedScene" path="res://scenes/armas/Clockwork_Assault_Rifle.tscn" id="3_scene"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"fusil_asalto"
+display_name = "Fusil de asalto"
+icon = ExtResource("2_icon")
+weapon_scene = ExtResource("3_scene")

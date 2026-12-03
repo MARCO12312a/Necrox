@@ -1,0 +1,295 @@
+[gd_scene format=4 uid="uid://dtnwt2a51c74"]
+
+[ext_resource type="PackedScene" path="res://scenes/character.tscn" id="1_0wfyh"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="1_sugp2"]
+[ext_resource type="PackedScene" path="res://scenes/enemigo_prueba.tscn" id="5_tbgi4"]
+[ext_resource type="TileSet" path="res://assets/png/tile set/flesh/flesh_tileset.tres" id="6_jkv2x"]
+[ext_resource type="PackedScene" path="res://scenes/Hotbar.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" path="res://scenes/InventoryWindow.tscn" id="7_o6xl0"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/luz_suave.tres" id="8_jbj1t"]
+[ext_resource type="PackedScene" path="res://scenes/Tirador.tscn" id="8_tipki"]
+[ext_resource type="PackedScene" path="res://scenes/Excavador.tscn" id="9_85g3d"]
+[ext_resource type="Script" path="res://scripts/FlickerLight.gd" id="9_muem4"]
+[ext_resource type="Shader" path="res://scripts/niebla.gdshader" id="12_dp3eg"]
+[ext_resource type="Script" path="res://scripts/AmbientSpores.gd" id="13_0ld40"]
+[ext_resource type="Script" path="res://scripts/PostFx.gd" id="14_gqmmt"]
+[ext_resource type="Shader" path="res://scripts/postfx.gdshader" id="15_yc10j"]
+[ext_resource type="Script" path="res://scripts/WaveDirector.gd" id="16_wave"]
+[ext_resource type="PackedScene" path="res://scenes/DeathScreen.tscn" id="17_death"]
+[ext_resource type="Script" uid="uid://b1eqs8faokwvu" path="res://scripts/SfxPlayer.gd" id="18_sfx"]
+[ext_resource type="AudioStream" uid="uid://bqeybpo17tsqq" path="res://assets/MP3/terraria/NPC_Killed_1.wav" id="19_baja"]
+[ext_resource type="AudioStream" uid="uid://dylyojlrgrvc" path="res://assets/MP3/terraria/Roar_2.wav" id="20_oleada"]
+[ext_resource type="AudioStream" uid="uid://dkxly0xy0xhni" path="res://assets/MP3/terraria/Achievement_complete.wav" id="21_superada"]
+[ext_resource type="PackedScene" path="res://scenes/MysteryBox.tscn" id="22_box"]
+[ext_resource type="Script" path="res://scripts/PowerUpManager.gd" id="23_powerups"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/bonificaciones.png" id="24_icons"]
+[ext_resource type="AudioStream" uid="uid://dsjcnwfor14ou" path="res://assets/MP3/terraria/Item_4.wav" id="25_bonus"]
+[ext_resource type="AudioStream" uid="uid://rp0rmb04htdg" path="res://assets/MP3/terraria/Item_14.wav" id="26_nuke"]
+[ext_resource type="AudioStream" uid="uid://b282ng0hr86iw" path="res://assets/MP3/terraria/Item_8.wav" id="27_carni"]
+[ext_resource type="PackedScene" path="res://scenes/Altar.tscn" id="28_altar"]
+[ext_resource type="Script" path="res://scripts/MutationManager.gd" id="29_mut"]
+[ext_resource type="Script" path="res://scripts/MutationPicker.gd" id="30_picker"]
+[ext_resource type="Texture2D" path="res://assets/png/fx/mutaciones.png" id="31_icons"]
+[ext_resource type="AudioStream" uid="uid://bg2dwvtm6e1ei" path="res://assets/MP3/terraria/Item_29.wav" id="32_elegir"]
+[ext_resource type="AudioStream" uid="uid://diljteonk01f2" path="res://assets/MP3/terraria/Item_20.wav" id="33_fuego"]
+[ext_resource type="AudioStream" uid="uid://dom2qrbgr33xo" path="res://assets/MP3/terraria/Roar_0.wav" id="34_maldicion"]
+[ext_resource type="AudioStream" uid="uid://dnhi648607101" path="res://assets/MP3/terraria/NPC_Killed_2.wav" id="19_baja2"]
+[ext_resource type="Script" path="res://scripts/PauseMenu.gd" id="40_pausa"]
+[ext_resource type="Script" path="res://scripts/MapDecor.gd" id="41_decor"]
+[ext_resource type="Script" path="res://scripts/EnemyArrows.gd" id="42_flechas"]
+[ext_resource type="Script" path="res://scripts/FireTrap.gd" id="43_fuego"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_jscy8"]
+parsed_geometry_type = 1
+parsed_collision_mask = 1
+source_geometry_mode = 2
+source_geometry_group_name = &"nav_fuente"
+agent_radius = 70.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pm3ni"]
+frequency = 0.012
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_y6deb"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_pm3ni")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_og1vs"]
+shader = ExtResource("12_dp3eg")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_y6deb")
+
+[sub_resource type="Environment" id="Environment_2wyq8"]
+background_mode = 3
+glow_enabled = true
+glow_levels/1 = 0.0
+glow_levels/2 = 1.0
+glow_levels/3 = 1.0
+glow_levels/4 = 0.6
+glow_levels/5 = 0.0
+glow_intensity = 0.6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vxglm"]
+shader = ExtResource("15_yc10j")
+
+[sub_resource type="AudioStreamRandomizer" id="Rnd_baja"]
+random_pitch = 1.0
+streams_count = 2
+stream_0/stream = ExtResource("19_baja")
+stream_1/stream = ExtResource("19_baja2")
+
+[node name="Node2D" type="Node2D" unique_id=430845284 node_paths=PackedStringArray("map", "navigation_region", "fog", "spores", "enemies_root", "spawn_points_root")]
+y_sort_enabled = true
+script = ExtResource("1_jyhfs")
+map = NodePath("Mapa")
+navigation_region = NodePath("Navegacion")
+fog = NodePath("Niebla")
+spores = NodePath("Esporas")
+enemies_root = NodePath("Enemies")
+spawn_points_root = NodePath("SpawnPoints")
+test_enemies = Array[PackedScene]([ExtResource("5_tbgi4"), ExtResource("8_tipki"), ExtResource("9_85g3d")])
+
+[node name="HUD" parent="." unique_id=622045386 instance=ExtResource("1_sugp2")]
+layer = 2
+
+[node name="Mapa" type="TileMapLayer" parent="." unique_id=30640666 groups=["nav_fuente"]]
+z_index = -10
+scale = Vector2(10, 10)
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAADAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAAMAAAAAAABAAAAAAANAAAAAAABAAAAAAAOAAAAAAABAAAAAAAPAAAAAAABAAAAAAAQAAAAAAABAAAAAAARAAAAAAABAAAAAAASAAAAAAABAAAAAAATAAAAAAABAAAAAAAUAAAAAAABAAAAAAAVAAAAAAABAAAAAAAAAAEAAAABAAAAAAABAAEAAAACAAAAAAACAAEAAAADAAEAAAADAAEAAAAAAAEAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAABAAAAAAAHAAEAAAACAAEAAAAIAAEAAAACAAEAAAAJAAEAAAACAAEAAAAKAAEAAAACAAEAAAALAAEAAAADAAEAAAAMAAEAAAAAAAEAAAANAAEAAAACAAEAAAAOAAEAAAABAAEAAAAPAAEAAAACAAEAAAAQAAEAAAABAAEAAAARAAEAAAACAAEAAAASAAEAAAACAAEAAAATAAEAAAAAAAAAAAAUAAEAAAACAAAAAAAVAAEAAAABAAAAAAAAAAIAAAABAAAAAAABAAIAAAACAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAEAAAAEAAIAAAACAAEAAAAFAAIAAAAAAAEAAAAGAAIAAAAAAAEAAAAHAAIAAAACAAAAAAAIAAIAAAAAAAEAAAAJAAIAAAADAAEAAAAKAAIAAAACAAEAAAALAAIAAAACAAEAAAAMAAIAAAACAAAAAAANAAIAAAACAAEAAAAOAAIAAAACAAAAAAAPAAIAAAAAAAEAAAAQAAIAAAADAAEAAAARAAIAAAACAAEAAAASAAIAAAACAAEAAAATAAIAAAACAAEAAAAUAAIAAAABAAEAAAAVAAIAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAEAAAADAAMAAAAAAAEAAAAEAAMAAAABAAAAAAAFAAMAAAADAAAAAAAGAAMAAAABAAEAAAAHAAMAAAAAAAEAAAAIAAMAAAACAAEAAAAJAAMAAAAAAAEAAAAKAAMAAAADAAEAAAALAAMAAAAAAAEAAAAMAAMAAAAAAAEAAAANAAMAAAAAAAEAAAAOAAMAAAACAAEAAAAPAAMAAAAAAAEAAAAQAAMAAAABAAAAAAARAAMAAAADAAAAAAASAAMAAAAAAAEAAAATAAMAAAACAAAAAAAUAAMAAAADAAEAAAAVAAMAAAABAAAAAAAAAAQAAAABAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAACAAEAAAAEAAQAAAABAAAAAAAFAAQAAAABAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAEAAAAIAAQAAAADAAEAAAAJAAQAAAABAAAAAAAKAAQAAAADAAAAAAALAAQAAAADAAAAAAAMAAQAAAABAAAAAAANAAQAAAACAAEAAAAOAAQAAAACAAEAAAAPAAQAAAACAAEAAAAQAAQAAAABAAAAAAARAAQAAAABAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAEAAAAUAAQAAAAAAAEAAAAVAAQAAAADAAAAAAAAAAUAAAADAAAAAAABAAUAAAAAAAEAAAACAAUAAAAAAAEAAAADAAUAAAACAAAAAAAEAAUAAAADAAEAAAAFAAUAAAABAAEAAAAGAAUAAAAAAAEAAAAHAAUAAAACAAEAAAAIAAUAAAACAAEAAAAJAAUAAAACAAAAAAAKAAUAAAACAAEAAAALAAUAAAACAAEAAAAMAAUAAAACAAEAAAANAAUAAAACAAEAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAEAAAAQAAUAAAAAAAAAAAARAAUAAAADAAEAAAASAAUAAAABAAEAAAATAAUAAAABAAEAAAAUAAUAAAABAAAAAAAVAAUAAAABAAAAAAAAAAYAAAADAAAAAAABAAYAAAADAAEAAAACAAYAAAAAAAAAAAADAAYAAAAAAAEAAAAEAAYAAAAAAAAAAAAFAAYAAAACAAEAAAAGAAYAAAACAAEAAAAHAAYAAAABAAAAAAAIAAYAAAAAAAEAAAAJAAYAAAACAAEAAAAKAAYAAAAAAAEAAAALAAYAAAABAAEAAAAMAAYAAAAAAAEAAAANAAYAAAACAAAAAAAOAAYAAAABAAAAAAAPAAYAAAACAAEAAAAQAAYAAAACAAAAAAARAAYAAAAAAAEAAAASAAYAAAADAAEAAAATAAYAAAACAAEAAAAUAAYAAAAAAAEAAAAVAAYAAAABAAAAAAAAAAcAAAABAAAAAAABAAcAAAACAAAAAAACAAcAAAAAAAEAAAADAAcAAAACAAEAAAAEAAcAAAACAAAAAAAFAAcAAAACAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAABAAAAAAAIAAcAAAACAAAAAAAJAAcAAAABAAEAAAAKAAcAAAABAAEAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAEAAAANAAcAAAACAAEAAAAOAAcAAAABAAAAAAAPAAcAAAACAAAAAAAQAAcAAAADAAEAAAARAAcAAAACAAEAAAASAAcAAAAAAAEAAAATAAcAAAACAAEAAAAUAAcAAAACAAEAAAAVAAcAAAABAAAAAAAAAAgAAAABAAAAAAABAAgAAAAAAAEAAAACAAgAAAAAAAEAAAADAAgAAAAAAAEAAAAEAAgAAAACAAEAAAAFAAgAAAACAAEAAAAGAAgAAAADAAEAAAAHAAgAAAABAAAAAAAIAAgAAAAAAAEAAAAJAAgAAAAAAAEAAAAKAAgAAAABAAEAAAALAAgAAAAAAAEAAAAMAAgAAAACAAAAAAANAAgAAAAAAAEAAAAOAAgAAAABAAAAAAAPAAgAAAAAAAEAAAAQAAgAAAAAAAEAAAARAAgAAAADAAEAAAASAAgAAAAAAAEAAAATAAgAAAABAAEAAAAUAAgAAAACAAEAAAAVAAgAAAABAAAAAAAAAAkAAAADAAAAAAABAAkAAAABAAAAAAACAAkAAAADAAEAAAADAAkAAAADAAEAAAAEAAkAAAABAAEAAAAFAAkAAAACAAAAAAAGAAkAAAAAAAEAAAAHAAkAAAACAAAAAAAIAAkAAAAAAAEAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAEAAAALAAkAAAADAAEAAAAMAAkAAAAAAAEAAAANAAkAAAACAAEAAAAOAAkAAAAAAAEAAAAPAAkAAAAAAAEAAAAQAAkAAAADAAEAAAARAAkAAAADAAEAAAASAAkAAAACAAEAAAATAAkAAAACAAEAAAAUAAkAAAACAAAAAAAVAAkAAAABAAAAAAAAAAoAAAADAAAAAAABAAoAAAACAAEAAAACAAoAAAACAAEAAAADAAoAAAACAAEAAAAEAAoAAAABAAAAAAAFAAoAAAABAAAAAAAGAAoAAAAAAAEAAAAHAAoAAAABAAEAAAAIAAoAAAACAAAAAAAJAAoAAAADAAAAAAAKAAoAAAABAAAAAAALAAoAAAABAAAAAAAMAAoAAAABAAAAAAANAAoAAAACAAEAAAAOAAoAAAACAAAAAAAPAAoAAAACAAAAAAAQAAoAAAADAAAAAAARAAoAAAABAAAAAAASAAoAAAACAAEAAAATAAoAAAACAAEAAAAUAAoAAAAAAAEAAAAVAAoAAAABAAAAAAAAAAsAAAABAAAAAAABAAsAAAADAAEAAAACAAsAAAACAAAAAAADAAsAAAACAAEAAAAEAAsAAAABAAAAAAAFAAsAAAABAAAAAAAGAAsAAAACAAEAAAAHAAsAAAAAAAEAAAAIAAsAAAAAAAEAAAAJAAsAAAACAAEAAAAKAAsAAAAAAAAAAAALAAsAAAAAAAEAAAAMAAsAAAADAAEAAAANAAsAAAADAAEAAAAOAAsAAAAAAAAAAAAPAAsAAAACAAAAAAAQAAsAAAABAAAAAAARAAsAAAADAAAAAAASAAsAAAABAAEAAAATAAsAAAABAAEAAAAUAAsAAAAAAAEAAAAVAAsAAAABAAAAAAAAAAwAAAABAAAAAAABAAwAAAACAAEAAAACAAwAAAACAAEAAAADAAwAAAADAAEAAAAEAAwAAAACAAEAAAAFAAwAAAAAAAAAAAAGAAwAAAACAAEAAAAHAAwAAAAAAAEAAAAIAAwAAAACAAEAAAAJAAwAAAADAAEAAAAKAAwAAAACAAAAAAALAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAANAAwAAAACAAEAAAAOAAwAAAAAAAEAAAAPAAwAAAACAAEAAAAQAAwAAAACAAEAAAARAAwAAAACAAAAAAASAAwAAAACAAEAAAATAAwAAAAAAAEAAAAUAAwAAAAAAAEAAAAVAAwAAAADAAAAAAAAAA0AAAABAAAAAAABAA0AAAAAAAAAAAACAA0AAAAAAAEAAAADAA0AAAAAAAEAAAAEAA0AAAAAAAAAAAAFAA0AAAACAAEAAAAGAA0AAAACAAEAAAAHAA0AAAAAAAEAAAAIAA0AAAACAAEAAAAJAA0AAAACAAEAAAAKAA0AAAAAAAEAAAALAA0AAAAAAAAAAAAMAA0AAAAAAAAAAAANAA0AAAABAAEAAAAOAA0AAAABAAEAAAAPAA0AAAABAAAAAAAQAA0AAAABAAEAAAARAA0AAAACAAEAAAASAA0AAAACAAAAAAATAA0AAAACAAAAAAAUAA0AAAAAAAEAAAAVAA0AAAADAAAAAAAAAA4AAAABAAAAAAABAA4AAAADAAAAAAACAA4AAAADAAAAAAADAA4AAAABAAAAAAAEAA4AAAABAAAAAAAFAA4AAAABAAAAAAAGAA4AAAABAAAAAAAHAA4AAAADAAAAAAAIAA4AAAABAAAAAAAJAA4AAAABAAAAAAAKAA4AAAABAAAAAAALAA4AAAADAAAAAAAMAA4AAAADAAAAAAANAA4AAAADAAAAAAAOAA4AAAABAAAAAAAPAA4AAAADAAAAAAAQAA4AAAABAAAAAAARAA4AAAABAAAAAAASAA4AAAABAAAAAAATAA4AAAADAAAAAAAUAA4AAAABAAAAAAAVAA4AAAADAAAAAAA=")
+tile_set = ExtResource("6_jkv2x")
+
+[node name="Navegacion" type="NavigationRegion2D" parent="." unique_id=575220616]
+navigation_polygon = SubResource("NavigationPolygon_jscy8")
+
+[node name="Character" parent="." unique_id=726187519 instance=ExtResource("1_0wfyh")]
+position = Vector2(3630, 4000)
+footstep_frames = PackedInt32Array(1, 4)
+
+[node name="LuzJugador" type="PointLight2D" parent="Character" unique_id=1152927265]
+position = Vector2(1, 78)
+color = Color(1, 0.78, 0.55, 1)
+energy = 1.1
+shadow_enabled = true
+shadow_filter = 1
+shadow_filter_smooth = 1.5
+texture = ExtResource("8_jbj1t")
+texture_scale = 7.7
+script = ExtResource("9_muem4")
+base_energy = 1.1
+
+[node name="InventoryUI" type="CanvasLayer" parent="." unique_id=1729258472]
+layer = 2
+
+[node name="HBoxContainer" parent="InventoryUI" unique_id=375470199 instance=ExtResource("6_tefeu")]
+
+[node name="PanelContainer" parent="InventoryUI" unique_id=142690097 instance=ExtResource("7_o6xl0")]
+
+[node name="TrampaFuegoIzq" type="Node2D" parent="." node_paths=PackedStringArray("map")]
+script = ExtResource("43_fuego")
+map = NodePath("../Mapa")
+cells = Array[Vector2i]([Vector2i(7, 5), Vector2i(8, 5), Vector2i(8, 6), Vector2i(8, 7), Vector2i(8, 8), Vector2i(7, 9), Vector2i(8, 9)])
+lever_cell = Vector2i(6, 7)
+
+[node name="TrampaFuegoDer" type="Node2D" parent="." node_paths=PackedStringArray("map")]
+script = ExtResource("43_fuego")
+map = NodePath("../Mapa")
+cells = Array[Vector2i]([Vector2i(14, 5), Vector2i(13, 5), Vector2i(13, 6), Vector2i(13, 7), Vector2i(13, 8), Vector2i(14, 9), Vector2i(13, 9)])
+lever_cell = Vector2i(15, 7)
+
+[node name="Decoracion" type="Node2D" parent="." node_paths=PackedStringArray("map", "spawn_points_root")]
+y_sort_enabled = true
+script = ExtResource("41_decor")
+map = NodePath("../Mapa")
+reserved_nodes = Array[NodePath]([NodePath("../Character"), NodePath("../CajaMisteriosa"), NodePath("../Altar")])
+spawn_points_root = NodePath("../SpawnPoints")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=823887455]
+y_sort_enabled = true
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=201656222]
+
+[node name="Punto1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(825, 825)
+
+[node name="Punto2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(3135, 825)
+
+[node name="Punto3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(4455, 825)
+
+[node name="Punto4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(6435, 825)
+
+[node name="Punto5" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(825, 2475)
+
+[node name="Punto6" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(6435, 2475)
+
+[node name="Punto7" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(825, 4125)
+
+[node name="Punto8" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(2805, 4455)
+
+[node name="Punto9" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(4455, 4125)
+
+[node name="Punto10" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(6435, 4125)
+
+[node name="Niebla" type="Polygon2D" parent="." unique_id=1085802921]
+z_index = -8
+material = SubResource("ShaderMaterial_og1vs")
+polygon = PackedVector2Array(0, 0, 4620, 0, 4620, 3300, 0, 3300)
+
+[node name="Esporas" type="Node2D" parent="." unique_id=1819532845]
+z_index = 22
+script = ExtResource("13_0ld40")
+count = 170
+
+[node name="Penumbra" type="CanvasModulate" parent="." unique_id=1941611994]
+color = Color(0.48, 0.43, 0.48, 1)
+
+[node name="Ambiente" type="WorldEnvironment" parent="." unique_id=1869954133]
+environment = SubResource("Environment_2wyq8")
+
+[node name="PostFx" type="CanvasLayer" parent="." unique_id=1095227916 node_paths=PackedStringArray("screen")]
+script = ExtResource("14_gqmmt")
+screen = NodePath("Pantalla")
+
+[node name="Pantalla" type="ColorRect" parent="PostFx" unique_id=1544268705]
+material = SubResource("ShaderMaterial_vxglm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Oleadas" type="Node" parent="." node_paths=PackedStringArray("arena", "kill_sound", "wave_start_sound", "wave_clear_sound", "penumbra", "player_light", "curse_sound")]
+script = ExtResource("16_wave")
+arena = NodePath("..")
+enemy_scenes = Array[PackedScene]([ExtResource("5_tbgi4"), ExtResource("8_tipki"), ExtResource("9_85g3d")])
+kill_sound = NodePath("../Sonidos/Baja")
+wave_start_sound = NodePath("../Sonidos/Oleada")
+wave_clear_sound = NodePath("../Sonidos/OleadaSuperada")
+penumbra = NodePath("../Penumbra")
+player_light = NodePath("../Character/LuzJugador")
+curse_sound = NodePath("../Sonidos/Maldicion")
+
+[node name="Sonidos" type="Node" parent="."]
+
+[node name="Baja" type="AudioStreamPlayer2D" parent="Sonidos"]
+stream = SubResource("Rnd_baja")
+volume_db = -3.0
+max_distance = 4000.0
+max_polyphony = 6
+script = ExtResource("18_sfx")
+
+[node name="Oleada" type="AudioStreamPlayer" parent="Sonidos"]
+stream = ExtResource("20_oleada")
+
+[node name="OleadaSuperada" type="AudioStreamPlayer" parent="Sonidos"]
+stream = ExtResource("21_superada")
+
+[node name="PantallaMuerte" parent="." instance=ExtResource("17_death")]
+
+[node name="CajaMisteriosa" parent="." instance=ExtResource("22_box")]
+position = Vector2(3630, 470)
+
+[node name="Bonificaciones" type="Node" parent="." node_paths=PackedStringArray("pickup_sound", "nuke_sound", "carniceria_sound")]
+script = ExtResource("23_powerups")
+icons = ExtResource("24_icons")
+pickup_sound = NodePath("../Sonidos/Bonificacion")
+nuke_sound = NodePath("../Sonidos/Nuclear")
+carniceria_sound = NodePath("../Sonidos/Carniceria")
+
+[node name="Bonificacion" type="AudioStreamPlayer" parent="Sonidos"]
+stream = ExtResource("25_bonus")
+
+[node name="Nuclear" type="AudioStreamPlayer" parent="Sonidos"]
+stream = ExtResource("26_nuke")
+
+[node name="Carniceria" type="AudioStreamPlayer" parent="Sonidos"]
+stream = ExtResource("27_carni")
+
+[node name="Altar" parent="." node_paths=PackedStringArray("picker") instance=ExtResource("28_altar")]
+position = Vector2(3630, 2500)
+picker = NodePath("../SelectorMutacion")
+
+[node name="Mutaciones" type="Node" parent="." node_paths=PackedStringArray("fire_sound")]
+script = ExtResource("29_mut")
+icons = ExtResource("31_icons")
+fire_sound = NodePath("../Sonidos/Fuego")
+
+[node name="SelectorMutacion" type="CanvasLayer" parent="." node_paths=PackedStringArray("choose_sound")]
+layer = 4
+script = ExtResource("30_picker")
+choose_sound = NodePath("../Sonidos/AltarElegir")
+
+[node name="AltarElegir" type="AudioStreamPlayer" parent="Sonidos"]
+stream = ExtResource("32_elegir")
+
+[node name="Fuego" type="AudioStreamPlayer" parent="Sonidos"]
+stream = ExtResource("33_fuego")
+volume_db = -6.0
+
+[node name="Maldicion" type="AudioStreamPlayer" parent="Sonidos"]
+stream = ExtResource("34_maldicion")
+
+[node name="MenuPausa" type="CanvasLayer" parent="."]
+script = ExtResource("40_pausa")
+
+[node name="Indicadores" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="Flechas" type="Control" parent="Indicadores"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("42_flechas")

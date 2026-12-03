@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://75s62nsiciop"]
+
+[ext_resource type="Script" uid="uid://dub113502lban" path="res://scripts/RangedWeaponPivot.gd" id="1_pqy6s"]
+[ext_resource type="PackedScene" uid="uid://snp7he0qqiw2" path="res://scenes/bullet.tscn" id="2_4k6yt"]
+[ext_resource type="Script" uid="uid://s242am5bg7ui" path="res://scripts/ranged_weapon_data.gd" id="3_fpaej"]
+[ext_resource type="Texture2D" uid="uid://b7uqwkmchn4sl" path="res://icon.svg" id="4_5vt01"]
+[ext_resource type="Texture2D" uid="uid://b81y51guwpxt1" path="res://assets/png/arm.png" id="5_i1qsq"]
+[ext_resource type="Script" uid="uid://b1eqs8faokwvu" path="res://scripts/SfxPlayer.gd" id="6_sfx"]
+[ext_resource type="AudioStream" path="res://assets/MP3/recarga.wav" id="7_rec"]
+[ext_resource type="AudioStream" path="res://assets/MP3/sin_balas.wav" id="8_vac"]
+[ext_resource type="AudioStream" uid="uid://cd7tbk5htw6ns" path="res://assets/MP3/Item_11.mp3" id="9_disparo"]
+
+[sub_resource type="Resource" id="Resource_jkbkv"]
+script = ExtResource("3_fpaej")
+weapon_name = "Pistola"
+proyectile_speed = 2000.0
+bullet_scene = ExtResource("2_4k6yt")
+metadata/_custom_type_script = "uid://s242am5bg7ui"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yjemq"]
+atlas = ExtResource("4_5vt01")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a1soa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yjemq")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7524"]
+atlas = ExtResource("5_i1qsq")
+region = Rect2(0, 0, 4, 4)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7sqvy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7524")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=746156998]
+position = Vector2(0, 103)
+script = ExtResource("1_pqy6s")
+current_weapon = SubResource("Resource_jkbkv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1249662582]
+position = Vector2(86.125, 1.9999999)
+scale = Vector2(0.5605468, 0.328125)
+sprite_frames = SubResource("SpriteFrames_a1soa")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=707165029]
+position = Vector2(50, 1.9999999)
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_7sqvy")
+
+[node name="SonidoRecarga" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_rec")
+script = ExtResource("6_sfx")
+pitch_variation = 0.03
+
+[node name="SonidoVacio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_vac")
+script = ExtResource("6_sfx")
+
+[node name="SonidoDisparo" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_disparo")
+max_polyphony = 8
+script = ExtResource("6_sfx")
+pitch_variation = 0.06
